@@ -18,8 +18,8 @@ function App() {
     return <CartItem onContinueShopping={() => setView('products')} />;
   }
 
-  return (
-    <div className="App" style={appStyle}>
+ return (
+    <div className="background-image" style={appStyle}>
       <div className="landing-content">
         <h1 className="company-name">Paradise Nursery</h1>
         <p className="tagline">
