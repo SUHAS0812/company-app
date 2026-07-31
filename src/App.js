@@ -1,14 +1,17 @@
-import React from 'react';
+import React, { useState } from 'react';
 import './App.css';
+import ProductList from './ProductList';
 
 function App() {
-  const handleGetStarted = () => {
-    alert('Welcome to Paradise Nursery! Redirecting to plants...');
-  };
+  const [showProducts, setShowProducts] = useState(false);
 
   const appStyle = {
     backgroundImage: `url(${process.env.PUBLIC_URL}/landing-bg.jpg)`,
   };
+
+  if (showProducts) {
+    return <ProductList />;
+  }
 
   return (
     <div className="App" style={appStyle}>
@@ -17,7 +20,7 @@ function App() {
         <p className="tagline">
           Bringing nature closer to your home, one plant at a time.
         </p>
-        <button className="get-started-btn" onClick={handleGetStarted}>
+        <button className="get-started-btn" onClick={() => setShowProducts(true)}>
           Get Started
         </button>
       </div>
