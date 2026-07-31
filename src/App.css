@@ -1,10 +1,10 @@
 .App {
   min-height: 100vh;
-  background-image: url('/landing-bg.jpg');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
 }
+
 .App {
   text-align: center;
 }
@@ -42,4 +42,39 @@
   to {
     transform: rotate(360deg);
   }
+}
+.landing-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  color: white;
+  text-align: center;
+}
+
+.company-name {
+  font-size: 3rem;
+  font-weight: bold;
+  text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.6);
+}
+
+.tagline {
+  font-size: 1.2rem;
+  margin-bottom: 2rem;
+  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.6);
+}
+
+.get-started-btn {
+  padding: 12px 30px;
+  font-size: 1.1rem;
+  background-color: #4caf50;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.get-started-btn:hover {
+  background-color: #45a049;
 }

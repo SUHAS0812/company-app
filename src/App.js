@@ -1,23 +1,26 @@
-import logo from './logo.svg';
+import React from 'react';
 import './App.css';
 
 function App() {
+  const handleGetStarted = () => {
+    alert('Welcome to Paradise Nursery! Redirecting to plants...');
+  };
+
+  const appStyle = {
+    backgroundImage: `url(${process.env.PUBLIC_URL}/landing-bg.jpg)`,
+  };
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
+    <div className="App" style={appStyle}>
+      <div className="landing-content">
+        <h1 className="company-name">Paradise Nursery</h1>
+        <p className="tagline">
+          Bringing nature closer to your home, one plant at a time.
         </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+        <button className="get-started-btn" onClick={handleGetStarted}>
+          Get Started
+        </button>
+      </div>
     </div>
   );
 }
