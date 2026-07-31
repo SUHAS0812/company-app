@@ -3,6 +3,8 @@ import { useDispatch, useSelector } from 'react-redux';
 import { addItem } from './redux/CartSlice';
 import { plantsData } from './plantsData';
 import './ProductList.css';
+import Navbar from './Navbar';
+import './Navbar.css';
 
 function ProductList({ onViewCart }) {
   const dispatch = useDispatch();
@@ -18,12 +20,8 @@ function ProductList({ onViewCart }) {
 
   return (
     <div className="product-list">
-      <div className="cart-header">
-        <h2>Paradise Nursery - Shop Plants</h2>
-       <div className="cart-icon" onClick={onViewCart} style={{ cursor: 'pointer' }}>
-          🛒 Cart ({totalItemsInCart})
-        </div>
-      </div>
+      <Navbar totalItemsInCart={totalItemsInCart} onViewCart={onViewCart} />
+      <h2 className="page-title">Shop Plants</h2>
 
       {plantsData.map((categoryGroup) => (
         <div key={categoryGroup.category} className="category-section">
