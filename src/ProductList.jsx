@@ -4,7 +4,7 @@ import { addItem } from './redux/CartSlice';
 import { plantsData } from './plantsData';
 import './ProductList.css';
 
-function ProductList() {
+function ProductList({ onViewCart }) {
   const dispatch = useDispatch();
   const cartItems = useSelector((state) => state.cart.items);
   const [addedItems, setAddedItems] = useState({});
@@ -20,7 +20,7 @@ function ProductList() {
     <div className="product-list">
       <div className="cart-header">
         <h2>Paradise Nursery - Shop Plants</h2>
-        <div className="cart-icon">
+       <div className="cart-icon" onClick={onViewCart} style={{ cursor: 'pointer' }}>
           🛒 Cart ({totalItemsInCart})
         </div>
       </div>
