@@ -31,10 +31,14 @@ const CartSlice = createSlice({
         item.quantity++;
       }
     },
-    decrementQuantity: (state, action) => {
+   decrementQuantity: (state, action) => {
       const item = state.items.find((item) => item.name === action.payload);
-      if (item && item.quantity > 1) {
-        item.quantity--;
+      if (item) {
+        if (item.quantity > 1) {
+          item.quantity--;
+        } else {
+          state.items = state.items.filter((i) => i.name !== action.payload);
+        }
       }
     },
   },
